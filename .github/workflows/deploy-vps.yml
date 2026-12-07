@@ -69,6 +69,8 @@ jobs:
           file: ${{ inputs.context }}/${{ inputs.dockerfile }}
           push: true
           build-args: ${{ inputs.build-args }}
+          secrets: |
+            ${{ secrets.BUILD_TOKEN && format('build_token={0}', secrets.BUILD_TOKEN) || '' }}
           tags: |
             ${{ env.IMAGE }}:${{ env.STAGE }}
             ${{ env.IMAGE }}:${{ env.STAGE }}-${{ github.sha }}
